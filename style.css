@@ -1,0 +1,289 @@
+/* Analisador de Currículo IA — mobile-first, sem dependências */
+:root {
+  --azul: #2563eb;
+  --azul-escuro: #1e40af;
+  --fundo: #f1f5f9;
+  --cartao: #ffffff;
+  --texto: #0f172a;
+  --texto-suave: #475569;
+  --borda: #cbd5e1;
+  --verde: #15803d;
+  --verde-fundo: #dcfce7;
+  --vermelho: #b91c1c;
+  --vermelho-fundo: #fee2e2;
+  --raio: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--azul-escuro), var(--azul));
+  color: #fff;
+  padding: 20px 16px;
+}
+
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.logo {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--azul-escuro);
+  font-size: 30px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.badge {
+  background: #facc15;
+  color: #422006;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  opacity: 0.92;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.card h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.card h3 { margin: 20px 0 8px; font-size: 1rem; }
+.card h3:first-of-type { margin-top: 8px; }
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.card-head h2 { margin: 0; }
+
+.field-label {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  margin-bottom: 6px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 170px;
+  padding: 12px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--texto);
+  background: #f8fafc;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  resize: vertical;
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  background: #fff;
+}
+
+.counter {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  text-align: right;
+}
+
+/* Botões grandes, pensados para toque */
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 14px 18px;
+  min-height: 52px;
+  font-size: 1rem;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+
+.btn-primary { background: var(--azul); color: #fff; }
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--azul-escuro); }
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: var(--texto);
+}
+.btn-secondary:hover, .btn-secondary:focus-visible { background: #cbd5e1; }
+
+.btn-small {
+  padding: 10px 14px;
+  min-height: 44px;
+  font-size: 0.88rem;
+}
+
+.btn-analisar {
+  width: 100%;
+  font-size: 1.15rem;
+  min-height: 60px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.privacy-note {
+  margin: -6px 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.hidden { display: none !important; }
+
+/* Resultado */
+.score-block { text-align: center; padding: 8px 0 4px; }
+.score-number {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--azul-escuro);
+}
+.score-percent { font-size: 1.8rem; }
+.score-label { margin: 4px 0 14px; color: var(--texto-suave); }
+
+.progress-track {
+  height: 18px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, var(--azul));
+  transition: width 0.9s ease;
+}
+.progress-fill.baixo { background: linear-gradient(90deg, #fca5a5, #dc2626); }
+.progress-fill.medio { background: linear-gradient(90deg, #fde68a, #f59e0b); }
+.progress-fill.alto { background: linear-gradient(90deg, #86efac, #16a34a); }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.chip-presente { background: var(--verde-fundo); color: var(--verde); }
+.chip-ausente { background: var(--vermelho-fundo); color: var(--vermelho); }
+
+.empty-note { color: var(--texto-suave); font-size: 0.92rem; margin: 4px 0; }
+
+.checklist, .suggestions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checklist li, .suggestions li {
+  background: #f8fafc;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+.checklist .ok { color: var(--verde); font-weight: 800; margin-right: 6px; }
+.checklist .falta { color: var(--vermelho); font-weight: 800; margin-right: 6px; }
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+.actions .btn { width: 100%; }
+
+.feedback {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--verde);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.app-footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 16px 28px;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+/* Telas maiores */
+@media (min-width: 640px) {
+  .app-header h1 { font-size: 1.6rem; }
+  .container { padding: 24px 16px; }
+  .card { padding: 22px; }
+  .actions { flex-direction: row; }
+  .actions .btn { flex: 1; }
+  textarea { min-height: 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill { transition: none; }
+  .btn { transition: none; }
+}
